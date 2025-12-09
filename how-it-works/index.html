@@ -1,0 +1,959 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Complete documentation for WhatsApp AI Agent workshop">
+      
+      
+        <meta name="author" content="ACM Workshop - Riyan Bhargava">
+      
+      
+        <link rel="canonical" href="https://riyanbhargava.github.io/acm-whatsapp-ai-agent/how-it-works/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../api-key/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>How It Works - ACM WhatsApp AI Agent</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="light-green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#how-it-works-theory-overview" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ACM WhatsApp AI Agent" class="md-header__button md-logo" aria-label="ACM WhatsApp AI Agent" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ACM WhatsApp AI Agent
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              How It Works
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="light-green"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="light-green"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How It Works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api-key/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Get API Key
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../clone-repo/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Clone Repository
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../code-snippets/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Code Walkthrough
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ACM WhatsApp AI Agent" class="md-nav__button md-logo" aria-label="ACM WhatsApp AI Agent" data-md-component="logo">
+      
+  <img src="../assets/logo.png" alt="logo">
+
+    </a>
+    ACM WhatsApp AI Agent
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How It Works
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How It Works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-big-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Big Picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-step-1-natural-language-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Step 1: Natural Language Input
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-step-2-ai-processing-gemini-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Step 2: AI Processing (Gemini API)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-step-3-browser-automation-selenium" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Step 3: Browser Automation (Selenium)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-architecture-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Architecture Diagram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-three-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The Three Files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. The Three Files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-mainpy-the-brain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 main.py - The Brain 🧠
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-gemini_parserpy-the-translator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 gemini_parser.py - The Translator 🗣️
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-whatsapp_automationpy-the-robot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 whatsapp_automation.py - The Robot 🤖
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-data-flow-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Data Flow Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-key-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Key Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Key Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#api-application-programming-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API (Application Programming Interface)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#browser-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Browser Automation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#natural-language-processing-nlp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Natural Language Processing (NLP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#session-persistence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session Persistence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-why-this-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Why This Approach?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-security-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Security &amp; Privacy
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-key/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get API Key
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clone-repo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clone Repository
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../code-snippets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code Walkthrough
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="how-it-works-theory-overview">How It Works - Theory Overview</h1>
+<p>Understanding the system before we code.</p>
+<h2 id="1-the-big-picture">1. The Big Picture</h2>
+<p>Our WhatsApp AI Agent works in 4 simple steps:</p>
+<pre class="mermaid"><code>graph LR
+    A[User Types Command] --&gt; B[Gemini AI&lt;br/&gt;Understands It]
+    B --&gt; C[Selenium&lt;br/&gt;Sends Message]
+    C --&gt; D[Message Delivered!]</code></pre>
+<hr />
+<h2 id="2-step-1-natural-language-input">2. Step 1: Natural Language Input</h2>
+<p><strong>You type in plain English:</strong>
+- "send message to John saying hello"
+- "tell Mom I'll be home by 7"
+- "message Sarah that meeting is cancelled"</p>
+<p>The agent accepts any natural way you'd phrase a messaging command.</p>
+<hr />
+<h2 id="3-step-2-ai-processing-gemini-api">3. Step 2: AI Processing (Gemini API)</h2>
+<p><strong>What happens:</strong></p>
+<ol>
+<li>Your command is sent to Google's Gemini API</li>
+<li>Gemini extracts two key pieces of information:</li>
+<li><strong>Contact name</strong> (who to message)</li>
+<li><strong>Message content</strong> (what to say)</li>
+</ol>
+<p><strong>Example:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Input: &quot;send message to Mom saying I&#39;ll be late&quot;
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Gemini extracts:
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>{
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  &quot;contact&quot;: &quot;Mom&quot;,
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  &quot;message&quot;: &quot;I&#39;ll be late&quot;
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>}
+</code></pre></div>
+<hr />
+<h2 id="4-step-3-browser-automation-selenium">4. Step 3: Browser Automation (Selenium)</h2>
+<p><strong>What happens:</strong></p>
+<ol>
+<li>Selenium opens Chrome browser</li>
+<li>Navigates to WhatsApp Web</li>
+<li>Searches for the contact name</li>
+<li>Types the message</li>
+<li>Presses Enter to send</li>
+</ol>
+<p><strong>All automatically - no human clicking required!</strong></p>
+<hr />
+<h2 id="5-architecture-diagram">5. Architecture Diagram</h2>
+<pre class="mermaid"><code>graph TB
+    UI[User Interface&lt;br/&gt;You type natural language]
+
+    UI --&gt; MAIN[main.py&lt;br/&gt;Main Controller - Coordinates Everything]
+
+    MAIN --&gt; PARSER[gemini_parser.py&lt;br/&gt;- Sends to Gemini API&lt;br/&gt;- Gets structured data&lt;br/&gt;- Returns contact + message]
+    MAIN --&gt; AUTO[whatsapp_automation.py&lt;br/&gt;- Opens Chrome&lt;br/&gt;- Controls WhatsApp Web&lt;br/&gt;- Sends messages]
+
+    PARSER --&gt; GEMINI[Gemini AI API]
+    AUTO --&gt; WA[WhatsApp Web]
+
+    style UI fill:#e1f5ff
+    style MAIN fill:#fff3e0
+    style PARSER fill:#f3e5f5
+    style AUTO fill:#e8f5e9
+    style GEMINI fill:#fce4ec
+    style WA fill:#e0f2f1</code></pre>
+<hr />
+<h2 id="6-the-three-files">6. The Three Files</h2>
+<p>Our project is organized into three Python files:</p>
+<h3 id="61-mainpy-the-brain">6.1 <code>main.py</code> - The Brain 🧠</h3>
+<p><strong>Purpose:</strong> Coordinates everything</p>
+<ul>
+<li>Starts the application</li>
+<li>Gets user input</li>
+<li>Calls the parser</li>
+<li>Calls the automation</li>
+<li>Shows results</li>
+</ul>
+<p><strong>Think of it as:</strong> The project manager who delegates tasks</p>
+<hr />
+<h3 id="62-gemini_parserpy-the-translator">6.2 <code>gemini_parser.py</code> - The Translator 🗣️</h3>
+<p><strong>Purpose:</strong> Understands natural language</p>
+<ul>
+<li>Takes your command</li>
+<li>Sends it to Gemini API</li>
+<li>Extracts contact and message</li>
+<li>Returns structured data</li>
+</ul>
+<p><strong>Think of it as:</strong> The interpreter who translates English to computer instructions</p>
+<hr />
+<h3 id="63-whatsapp_automationpy-the-robot">6.3 <code>whatsapp_automation.py</code> - The Robot 🤖</h3>
+<p><strong>Purpose:</strong> Controls the browser</p>
+<ul>
+<li>Opens Chrome</li>
+<li>Navigates WhatsApp Web</li>
+<li>Finds contacts</li>
+<li>Types and sends messages</li>
+</ul>
+<p><strong>Think of it as:</strong> The robot that does the actual clicking and typing</p>
+<hr />
+<h2 id="7-data-flow-example">7. Data Flow Example</h2>
+<p>Let's trace what happens when you type a command:</p>
+<p><strong>Your Input:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>&quot;send message to John saying meeting at 3pm&quot;
+</code></pre></div></p>
+<p><strong>Step 1 - User Input (main.py):</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">user_command</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;You: &quot;</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1"># user_command = &quot;send message to John saying meeting at 3pm&quot;</span>
+</code></pre></div></p>
+<p><strong>Step 2 - AI Parsing (gemini_parser.py):</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">parsed</span> <span class="o">=</span> <span class="n">parse_command</span><span class="p">(</span><span class="n">user_command</span><span class="p">)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1"># parsed = {&quot;contact&quot;: &quot;John&quot;, &quot;message&quot;: &quot;meeting at 3pm&quot;}</span>
+</code></pre></div></p>
+<p><strong>Step 3 - Confirmation (main.py):</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>→ Contact: John
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>→ Message: meeting at 3pm
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Send this message? (y/n): y
+</code></pre></div></p>
+<p><strong>Step 4 - Automation (whatsapp_automation.py):</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">success</span> <span class="o">=</span> <span class="n">wa</span><span class="o">.</span><span class="n">send_message</span><span class="p">(</span><span class="s2">&quot;John&quot;</span><span class="p">,</span> <span class="s2">&quot;meeting at 3pm&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># Opens browser, finds John, types message, sends</span>
+</code></pre></div></p>
+<p><strong>Result:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>✓ Message sent successfully!
+</code></pre></div></p>
+<hr />
+<h2 id="8-key-concepts">8. Key Concepts</h2>
+<h3 id="api-application-programming-interface">API (Application Programming Interface)</h3>
+<p>A way for different software to talk to each other. We use Gemini's API to access its AI capabilities.</p>
+<h3 id="browser-automation">Browser Automation</h3>
+<p>Using code to control a web browser (like a human would) - clicking, typing, scrolling.</p>
+<h3 id="natural-language-processing-nlp">Natural Language Processing (NLP)</h3>
+<p>Teaching computers to understand and process human language.</p>
+<h3 id="session-persistence">Session Persistence</h3>
+<p>Saving your WhatsApp login so you don't need to scan the QR code every time.</p>
+<hr />
+<h2 id="9-why-this-approach">9. Why This Approach?</h2>
+<p><strong>Alternative: WhatsApp Business API</strong>
+- ❌ Requires business verification
+- ❌ Not free for most uses
+- ❌ Complex setup</p>
+<p><strong>Our Approach: Browser Automation</strong>
+- ✅ Free and simple
+- ✅ Works with any WhatsApp account
+- ✅ No verification needed
+- ✅ Perfect for learning</p>
+<hr />
+<h2 id="10-security-privacy">10. Security &amp; Privacy</h2>
+<p><strong>What's Safe:</strong>
+- Your API key is stored locally in <code>.env</code> file
+- Chrome session saved locally in <code>chrome_profile/</code> folder
+- Everything runs on your computer</p>
+<p><strong>Important:</strong>
+- Never share your API key
+- Don't commit <code>.env</code> to GitHub
+- Use responsibly - no spam!</p>
+<hr />
+<p>Now that you understand how it works, let's get your API key!</p>
+<p><a class="md-button md-button--primary" href="../api-key/">Get API Key →</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.expand", "toc.follow", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+    
+  </body>
+</html>
